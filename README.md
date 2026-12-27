@@ -36,7 +36,7 @@ How it behaves:
 ## The newsletter
 `node newsletter.mjs 2026-12-28 "Rain likely Monday to Friday. Highs 56 to 61."` writes that week's email to `newsletters/`, in the site's three styles. The line about the weather is optional.
 
-- It holds only events with `"pick": true`, day by day. Each day has a button to its full list on the site.
+- It holds only events with `"pick": true`, day by day. Each day has a + link to its full list on the site.
 - Add `"star": true` to three picks to put them in the box at the top.
 - Its links and pictures come from the site, so the site has to be online before you send it.
 - Add `--preview` to see all three styles in `_preview/index.html`.

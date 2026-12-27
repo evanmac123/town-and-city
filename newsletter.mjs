@@ -51,7 +51,7 @@ ${stars.map((e, i) => `<tr><td style="padding:12px 20px ${i === stars.length - 1
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${list.map(e => event(e, c)).join('\n')}
 </table></td></tr>
-<tr><td style="padding:18px 20px 38px"><a href="${esc(site)}#${slug(day)}" style="display:block;padding:14px;border-radius:99px;background:${c.ink};color:${c.bg};font:600 16px/1.4 ${SANS};text-align:center;text-decoration:none">See all ${n} ${name} events</a></td></tr>`;
+<tr><td style="padding:12px 20px 38px"><a href="${esc(site)}#${slug(day)}" style="display:inline-block;padding:9px 0;color:${c.ink};font:600 17px/26px ${SANS};text-decoration:none"><span style="display:inline-block;width:26px;height:26px;margin-right:11px;border-radius:50%;background:${c.ink};color:${c.bg};font:400 22px/25px Arial,sans-serif;text-align:center;vertical-align:top">+</span><span style="text-decoration:underline;text-underline-offset:5px">See all ${n} ${name} events</span></a></td></tr>`;
   }).join('\n');
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.bg}"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${c.bg};text-align:left">
@@ -77,7 +77,7 @@ if (preview) {
   mkdirSync('_preview', {recursive: true});
   for (const f of ['literata.woff2', 'geist.woff2']) cpSync('static/' + f, '_preview/' + f);
   for (const k in STYLES) cpSync(`static/newsletter/${k}.jpg`, `_preview/${k}.jpg`);
-  const find = `<meta name="claude:search" content="A weekly events email for Oakland and San Francisco. It lists only the top picks, grouped by day under colored date bands, and each day has a button to that day's full list. Buttons at the top switch between three color styles.">`;
+  const find = `<meta name="claude:search" content="A weekly events email for Oakland and San Francisco. It lists only the top picks, grouped by day under colored date bands, and each day has a plus link to that day's full list. Buttons at the top switch between three color styles.">`;
   write('_preview/index.html', `${head(find, fonts('') + `body{margin:0}nav{position:sticky;top:0;z-index:1;display:flex;justify-content:center;gap:6px;padding:8px;background:#ececef}button{height:44px;padding:0 16px;border:1px solid #85828f;border-radius:99px;background:#fff;color:#1d1c22;font:500 16px ${SANS};cursor:pointer}[aria-pressed=true]{background:#1d1c22;color:#fff}[hidden]{display:none}`)}<body>
 <nav aria-label="Style">${Object.entries(STYLES).map(([k, c], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${c.name}</button>`).join('')}</nav>
 ${Object.entries(STYLES).map(([k, c], i) => `<main id="${k}"${i ? ' hidden' : ''}>${body(c, k, process.env.SITE || cfg.url, '')}</main>`).join('\n')}
