@@ -51,7 +51,7 @@ ${stars.map((e, i) => `<tr><td style="padding:12px 20px ${i === stars.length - 1
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 ${list.map(e => event(e, c)).join('\n')}
 </table></td></tr>
-<tr><td style="padding:12px 20px 38px"><a href="${esc(site)}#${slug(day)}" style="display:inline-block;padding:9px 0;color:${c.ink};font:600 17px/26px ${SANS};text-decoration:none"><span style="display:inline-block;width:26px;height:26px;margin-right:11px;border-radius:50%;background:${c.ink};color:${c.bg};font:400 22px/25px Arial,sans-serif;text-align:center;vertical-align:top">+</span><span style="text-decoration:underline;text-underline-offset:5px">See all ${n} ${name} events</span></a></td></tr>`;
+<tr><td style="padding:12px 20px 38px"><a href="${esc(site)}#${slug(day)}" style="display:inline-block;padding:9px 0;color:${c.ink};font:600 17px/26px ${SANS};text-decoration:none"><span style="display:inline-block;margin-right:8px;font:500 24px/26px ${SANS};vertical-align:-2px">+</span><span style="text-decoration:underline;text-underline-offset:5px">See all ${n} ${name} events</span></a></td></tr>`;
   }).join('\n');
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.bg}"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${c.bg};text-align:left">
