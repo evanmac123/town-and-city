@@ -45,7 +45,7 @@ ${stars.map((e, i) => `<tr><td style="padding:12px 20px ${i === stars.length - 1
 </table></td></tr>`;
   const days = [0, 1, 2, 3, 4, 5, 6].map(plus).map((day, i) => {
     const list = picks.filter(e => e.date === day).sort((a, b) => mins(a.start) - mins(b.start)), name = say(day, {weekday: 'long'}), n = count(day);
-    return `<tr><td style="padding:0 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.days[i]};border-radius:14px;border-collapse:separate"><tr>
+    return `<tr><td style="padding:0 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${c.days[i]};border-radius:14px;border-collapse:separate"><tr>
 <td style="padding:9px 0 11px 18px;color:${c.on}"><h2 style="margin:0;font:600 21px/44px ${SANS}"><span style="font:300 44px/44px ${SERIF};letter-spacing:-.05em;vertical-align:-6px">${+day.slice(8)}</span>&nbsp; ${name}</h2></td>
 <td align="right" style="padding:0 18px 0 0;font:400 16px/1.4 ${SANS};color:${c.on}">${say(day, {month: 'long'})}</td></tr></table>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
@@ -53,8 +53,8 @@ ${list.map(e => event(e, c)).join('\n')}
 </table></td></tr>
 <tr><td style="padding:12px 20px 38px"><a href="${esc(site)}#${slug(day)}" style="display:inline-block;padding:9px 0;color:${c.ink};font:600 17px/26px ${SANS};text-decoration:none"><span style="display:inline-block;margin-right:8px;font:500 24px/26px ${SANS};vertical-align:-2px">+</span><span style="text-decoration:underline;text-underline-offset:5px">See all ${n} ${name} events</span></a></td></tr>`;
   }).join('\n');
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.bg}"><tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${c.bg};text-align:left">
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${c.bg}"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:${c.bg};text-align:left">
 <tr><td><img src="${esc(art)}${key}.jpg" width="600" alt="The Town and City. The best Bay Area events." style="display:block;width:100%;height:auto;border:0;font:400 40px/1.1 ${SERIF};color:${c.ink}"></td></tr>
 <tr><td align="center" style="padding:0 22px 28px;text-align:center"><h1 style="margin:0;font:300 28px/1.25 ${SERIF};letter-spacing:-.025em;color:${c.ink}">${date(week)} to ${date(plus(6))}</h1>${note ? `<p style="margin:0;font:400 16px/1.4 ${SANS};color:${c.dim}">${esc(note)}</p>` : ''}</td></tr>
 ${start}
@@ -68,7 +68,7 @@ const head = (more, css) => `<!DOCTYPE html>
 
 for (let i = 0; i < 7; i++) { const n = picks.filter(e => e.date === plus(i)).length; if (n < 3) console.warn(`${plus(i)} has only ${n} top picks`); }
 mkdirSync('newsletters', {recursive: true});
-for (const [key, c] of Object.entries(STYLES)) write(`newsletters/${week}-${key}.html`, `${head('', fonts(cfg.url))}<body style="margin:0;background:${c.bg}">
+for (const [key, c] of Object.entries(STYLES)) write(`newsletters/${week}-${key}.html`, `${head('', fonts(cfg.url))}<body style="margin:0;background-color:${c.bg}">
 <div style="display:none;max-height:0;overflow:hidden">${esc((picks.some(e => e.star) ? picks.filter(e => e.star) : picks.slice(0, 3)).map(e => e.title).join(', '))}</div>
 ${body(c, key, cfg.url, cfg.url + 'newsletter/')}
 </body></html>
