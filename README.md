@@ -24,11 +24,15 @@ Each event also has:
 - `indoors`: true, false, or null if the listing doesn't say.
 - `entry`: "drop in", "reserve", or null if the listing doesn't say.
 - `fusion`: optional. The Fusion filter finds dances that say "fusion" by itself; use true to add one that doesn't say it, or false to keep one out (such as a solo salsa class).
-- `photo`: optional, a file name from `static/photos/` without `.webp`. Without it, the photo follows the event's type.
+- Subcategories (Salsa, Jazz, Soccer, Museums and so on) are found by the page from each event's title and line. The word lists are `SUBS` in `src/template.html`. One with nothing on isn't shown.
+- `photo`: optional, a file name from `static/photos/` without `.webp`. Without it, the photo follows the event's type. The big photo beside each day is chosen by the page so that no two days match.
 
 How it behaves:
 - Every filter has its own link, such as `#dancing-oakland-free`, `#talks-sf`, `#weekly` or `#jan-2`. Words can be combined, and searches end in `-search-` and the words.
 - The page shows this week and the next one.
+- Each day is in time order. Recommended is still in the sort menu.
+- Repeating events say when they repeat, such as "Every Monday". The words come from `days`, `only` and `until`.
+- Every event also gets a small page in `event/`, made by the build. Google only reads event details from pages about a single event.
 - Events disappear from the page as they finish.
 - Early every Monday, last week's file is deleted and the page is rebuilt. Git history still holds the old file.
 - The build stops, and the live page stays as it was, if an event has a missing field, a wrong date or costs more than $75.
@@ -39,6 +43,8 @@ How it behaves:
 - It holds only events with `"pick": true`, day by day. Each day has a + link to its full list on the site.
 - Add `"star": true` to three picks to put them in the box at the top.
 - Its links and pictures come from the site, so the site has to be online before you send it.
+- Its Unsubscribe link opens `unsubscribe.html`, which adds a row saying UNSUBSCRIBE to the same sheet as the sign-ups. Before each send, download that sheet as a CSV and run `node tools/readers.mjs responses.csv`: it lists who to send to, without the people who left. Never commit that file.
+- Put a postal address in `site.json` as `"address"` and it is printed at the bottom. US law asks for one.
 - Add `--preview` to see all three styles in `_preview/index.html`.
 
 ## Try it on your computer
@@ -51,6 +57,7 @@ They are measured from Lake Merritt, set in `site.json`. Don't put a home addres
 - `data/`: one file per week, plus `weekly.json`
 - `tools/`: collecting and adding events
 - `src/template.html`: the page
+- `sidebar.html` (made by the build): the same page with search and filters in a fixed sidebar. Its styles are in the template under "Sidebar version"
 - `static/`: fonts, photos, icon and sharing picture, copied as they are
 - `photo-credits.json`: where each photo came from. All are CC BY 2.0, so keep the credits.
 - `build.mjs`: puts it together

@@ -21,6 +21,14 @@ function pull(html, url) {
       const tail = clean(x.slice(x.indexOf('Cost:') + 5, x.indexOf('Cost:') + 700)).split('|');
       out.push({date: d[1], time: d[2], title, place: (tail[1] || '').split('<')[0].trim(), city: /oakland|berkeley|alameda|emeryville|richmond|san jose|^sf$|san francisco/i.test(city || '') ? city.replace(/^SF$/, 'San Francisco') : '', price: x.includes('Cost:') ? tail[0].trim().slice(0, 40) : '', tags: kinds, url: a[1]});
     }
+  } else if (/^BEGIN:VCALENDAR/.test(html)) { // a calendar feed, one entry per date
+    const say = t => clean((t || '').replace(/\\n/g, ' ').replace(/\\([,;\\])/g, '$1'));
+    for (const x of html.replace(/\r?\n[ \t]/g, '').split('BEGIN:VEVENT').slice(1)) {
+      const get = k => new RegExp(`^${k}[^:\\r\\n]*:(.*)$`, 'm').exec(x)?.[1].trim() || '', d = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d))?/.exec(get('DTSTART'));
+      if (!d || /CANCELLED/.test(get('STATUS'))) continue;
+      const at = say(get('LOCATION')).split(',').map(t => t.trim());
+      out.push({date: d.slice(1, 4).join('-'), time: d[4] ? d[4] + ':' + d[5] : '', title: say(get('SUMMARY')), place: at[0] || '', city: (at.length > 2 ? at.at(-2) : at[1]) || '', price: say(/\\nPrice: (.*?)(\\n|$)/.exec(get('DESCRIPTION'))?.[1]), tags: /bayareafusion/.test(x) ? 'fusion dance' : '', url: get('URL') || url});
+    }
   } else {
     const walk = x => { // schema.org events, wherever they sit in the page's data
       if (Array.isArray(x)) return x.forEach(walk);

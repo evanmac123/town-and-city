@@ -4,6 +4,7 @@
   "https://sf.funcheap.com/{Y}/{M}/{D}/",
   "https://www.songkick.com/metro-areas/26330-us-sf-bay-area?filters%5BminDate%5D={M}%2F{D}%2F{Y}&filters%5BmaxDate%5D={M}%2F{D}%2F{Y}",
   "https://sfdance.com/",
+  "https://jlnrqvmjswwyufjekiha.supabase.co/functions/v1/calendar-feed",
   "https://www.salsavida.com/guides/sf-bay-area/oakland/",
   "https://www.salsavida.com/guides/sf-bay-area/berkeley/"
  ]

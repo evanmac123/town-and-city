@@ -59,7 +59,7 @@ ${list.map(e => event(e, c)).join('\n')}
 <tr><td align="center" style="padding:0 22px 28px;text-align:center"><h1 style="margin:0;font:300 28px/1.25 ${SERIF};letter-spacing:-.025em;color:${c.ink}">${date(week)} to ${date(plus(6))}</h1>${note ? `<p style="margin:0;font:400 16px/1.4 ${SANS};color:${c.dim}">${esc(note)}</p>` : ''}</td></tr>
 ${start}
 ${days}
-<tr><td align="center" style="padding:4px 20px 34px;font:400 15px/1.5 ${SANS};color:${c.dim};text-align:center">Times and prices can change, so check the event’s page before you go.<br>Listings checked ${say(cfg.checked, {month: 'long', day: 'numeric', year: 'numeric'})}</td></tr>
+<tr><td align="center" style="padding:4px 20px 34px;font:400 15px/1.5 ${SANS};color:${c.dim};text-align:center">Times and prices can change, so check the event’s page before you go.<br>Listings checked ${say(cfg.checked, {month: 'long', day: 'numeric', year: 'numeric'})}<br><br>You’re getting this because you signed up on The Town and City.${cfg.address ? '<br>' + esc(cfg.address) : ''}<br><a href="${esc(cfg.url)}unsubscribe.html" style="color:${c.ink};text-decoration:underline">Unsubscribe</a></td></tr>
 </table></td></tr></table>`;
 };
 const fonts = at => `@font-face{font-family:Literata;src:url(${at}literata.woff2) format("woff2");font-weight:300 500}@font-face{font-family:Geist;src:url(${at}geist.woff2) format("woff2");font-weight:400 600}`;
@@ -86,3 +86,4 @@ ${Object.entries(STYLES).map(([k, c], i) => `<main id="${k}"${i ? ' hidden' : ''
 `);
 }
 console.log(`Wrote ${picks.length} top picks for ${title}`);
+if (!cfg.address) console.warn('site.json has no "address". US law asks for a postal address (a PO box is fine) at the bottom of a newsletter.');
